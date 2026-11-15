@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -32,25 +31,26 @@ pipeline {
                 sh 'mvn test'
             }
         }
-stage('Test Tomcat Credentials') {
-    steps {
-        withCredentials([
-            usernamePassword(
-                credentialsId: 'tomcat',
-                usernameVariable: 'TOMCAT_USER',
-                passwordVariable: 'TOMCAT_PASS'
-            )
-        ]) {
-            sh '''
-                echo "Testing Tomcat authentication..."
-                curl -sS -o /dev/null 
-                -w "HTTP Status: %{http_code}\\n" 
-                -u "$TOMCAT_USER:$TOMCAT_PASS" 
-                http://localhost:8082/manager/text/list
-            '''
+
+        stage('Test Tomcat Credentials') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'tomcat',
+                        usernameVariable: 'TOMCAT_USER',
+                        passwordVariable: 'TOMCAT_PASS'
+                    )
+                ]) {
+                    sh '''
+                        echo "Testing Tomcat authentication..."
+                        curl -sS -o /dev/null \
+                        -w "HTTP Status: %{http_code}\\n" \
+                        -u "$TOMCAT_USER:$TOMCAT_PASS" \
+                        http://localhost:8082/manager/text/list
+                    '''
+                }
+            }
         }
-    }
-}
 
         stage('Deploy to Tomcat') {
             steps {
@@ -69,10 +69,10 @@ stage('Test Tomcat Credentials') {
 
     post {
         success {
-            echo '✅ Déploiement réussi sur Tomcat'
+            echo 'Déploiement réussi sur Tomcat'
         }
         failure {
-            echo '❌ Échec de la pipeline'
+            echo 'Échec de la pipeline'
         }
     }
-}
+}         
