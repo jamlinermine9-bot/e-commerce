@@ -32,6 +32,24 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=e-commerce \
+                            -Dsonar.projectName=e-commerce \
+                            -Dsonar.sources=src/main \
+                            -Dsonar.java.binaries=target/classes
+                        """
+                    }
+                }
+            }
+        }
+
         stage('Test Tomcat Credentials') {
             steps {
                 withCredentials([
