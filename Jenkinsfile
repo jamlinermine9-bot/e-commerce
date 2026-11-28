@@ -16,7 +16,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'master',
-                    url: 'https://github.com/marwaiset/e-commerce.git'
+                    url: 'https://github.com/jamlinermine9-bot/e-commerce.git'
             }
         }
 
